@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finance Service – Quản lý Công nợ & Giả lập Biến động</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --warn: #d97706;
+      --danger: #dc2626;
+      --ok: #16a34a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: #0f172a;
+      color: #fff;
+      padding: 18px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 1.25rem; }
+    header .sub { font-size: 0.85rem; color: #94a3b8; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .badge-ok { background: #dcfce7; color: #166534; }
+    .badge-warn { background: #fef3c7; color: #92400e; }
+    .badge-danger { background: #fee2e2; color: #991b1b; }
+    main { max-width: 1200px; margin: 24px auto; padding: 0 20px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.02rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      font-size: 0.92rem;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+    button:hover { background: #f1f5f9; }
+    button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.primary:hover { background: var(--primary-hover); }
+    button.warn { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+    button.danger { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { background: #f8fafc; color: var(--muted); font-weight: 600; }
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.82rem;
+    }
+    .input-inline {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    input[type="number"] {
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      width: 150px;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>FINANCE SERVICE – HỆ THỐNG TÀI CHÍNH & CÔNG NỢ HỌC PHÍ</h1>
+      <div class="sub">Chủ đề 10: Thực nghiệm Tight Coupling vs Loose Coupling | Đang lắng nghe tại Port <strong>{{ port }}</strong></div>
+    </div>
+    <div>
+      {% if simulation.simulate_down %}
+        <span class="badge badge-danger">TRẠNG THÁI: OFFLINE (GIẢ LẬP TẮT)</span>
+      {% else %}
+        <span class="badge badge-ok">TRẠNG THÁI: ONLINE (PORT {{ port }})</span>
+      {% endif %}
+    </div>
+  </header>
+
+  <main>
+    <div class="grid">
+      <div class="card">
+        <h2>Thông số Nghiệp vụ & Công nợ Hiện tại</h2>
+        <div class="stat-row">
+          <span>Cổng dịch vụ hiện hành:</span>
+          <strong><code>http://127.0.0.1:{{ port }}/api/v1/create-fee</code></strong>
+        </div>
+        <div class="stat-row">
+          <span>Học kỳ áp dụng:</span>
+          <strong>{{ semester }}</strong>
+        </div>
+        <div class="stat-row">
+          <span>Đơn giá chuẩn tại Finance:</span>
+          <strong>{{ "{:,}".format(unit_price) }} VNĐ / tín chỉ</strong>
+        </div>
+        <div class="stat-row">
+          <span>Tổng số bản ghi công nợ:</span>
+          <strong>{{ fees|length }} giao dịch ({{ "{:,}".format(total_debt) }} VNĐ)</strong>
+        </div>
+
+        <div class="input-inline">
+          <input type="number" id="newPrice" value="{{ unit_price }}" step="50000" />
+          <button class="primary" onclick="updatePrice()">Đổi đơn giá tín chỉ (Test Business Coupling)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Bảng điều khiển Giả lập 4 Kịch bản Biến động</h2>
+        <div class="stat-row">
+          <span>Kịch bản 1 (Vị trí đích):</span>
+          <span>Chạy lệnh <code>--port 5002</code> để đổi cổng (hiện tại: <strong>{{ port }}</strong>)</span>
+        </div>
+        <div class="stat-row">
+          <span>Kịch bản 2 (Cấu trúc Schema):</span>
+          {% if simulation.schema_mode == 'v1_so_tin' %}
+            <span class="badge badge-ok">Mặc định: nhận trường 'so_tin'</span>
+          {% else %}
+            <span class="badge badge-warn">Đã đổi: bắt buộc 'total_credits'</span>
+          {% endif %}
+        </div>
+        <div class="stat-row">
+          <span>Kịch bản 3 (Độ trễ phản hồi):</span>
+          {% if simulation.delay_seconds > 0 %}
+            <span class="badge badge-warn">Đang chèn trễ {{ simulation.delay_seconds }} giây</span>
+          {% else %}
+            <span class="badge badge-ok">0 giây (Phản hồi tức thì)</span>
+          {% endif %}
+        </div>
+
+        <div class="btn-group">
+          {% if simulation.schema_mode == 'v1_so_tin' %}
+            <button class="warn" onclick="setSim({schema_mode: 'v2_total_credits'})">KB2: Đổi 'so_tin' → 'total_credits'</button>
+          {% else %}
+            <button onclick="setSim({schema_mode: 'v1_so_tin'})">KB2: Khôi phục 'so_tin'</button>
+          {% endif %}
+
+          {% if simulation.delay_seconds == 0 %}
+            <button class="warn" onclick="setSim({delay_seconds: 10})">KB3: Bật trễ 10 giây</button>
+          {% else %}
+            <button onclick="setSim({delay_seconds: 0})">KB3: Tắt độ trễ (0s)</button>
+          {% endif %}
+
+          {% if not simulation.simulate_down %}
+            <button class="danger" onclick="setSim({simulate_down: true})">KB4: Giả lập Finance Offline</button>
+          {% else %}
+            <button class="primary" onclick="setSim({simulate_down: false})">KB4: Bật lại Finance Online</button>
+          {% endif %}
+
+          <button onclick="resetAll()">Reset toàn bộ dữ liệu & cấu hình</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Sổ cái Công nợ Học phí (SQLite: <code>data/finance.db</code> → Bảng <code>CongNoHocPhi</code>)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Mã giao dịch (Idempotency)</th>
+            <th>Mã SV</th>
+            <th>Học phần</th>
+            <th>Số TC</th>
+            <th>Tổng học phí</th>
+            <th>Nguồn tạo</th>
+            <th>Cảnh báo nghiệp vụ</th>
+            <th>Thời gian</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if fees %}
+            {% for f in fees %}
+              <tr>
+                <td>#{{ f.id }}</td>
+                <td><code>{{ f.ma_giao_dich or "N/A (Bản A)" }}</code></td>
+                <td><strong>{{ f.ma_sv }}</strong></td>
+                <td>{{ f.ma_hoc_phan or "-" }} ({{ f.hoc_ky }})</td>
+                <td>{{ f.so_tin_chi }}</td>
+                <td><strong>{{ "{:,}".format(f.tong_hoc_phi) }} đ</strong></td>
+                <td><code>{{ f.nguon_tao }}</code></td>
+                <td>
+                  {% if f.canh_bao_nghiep_vu %}
+                    <span class="badge badge-danger">{{ f.canh_bao_nghiep_vu }}</span>
+                  {% else %}
+                    <span class="badge badge-ok">Chuẩn xác</span>
+                  {% endif %}
+                </td>
+                <td>{{ f.created_at }}</td>
+              </tr>
+            {% endfor %}
+          {% else %}
+            <tr>
+              <td colspan="9" style="text-align:center; color:#64748b; padding:22px;">
+                Chưa có bản ghi công nợ học phí nào. Hãy gửi đăng ký học phần từ Academic Service (Port 5000).
+              </td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script>
+    async function setSim(payload) {
+      await fetch('/api/v1/simulation/config', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      window.location.reload();
+    }
+
+    async function updatePrice() {
+      const val = parseInt(document.getElementById('newPrice').value, 10);
+      if (!val || val <= 0) return;
+      await fetch('/api/v1/pricing', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ don_gia_tin_chi: val })
+      });
+      window.location.reload();
+    }
+
+    async function resetAll() {
+      await fetch('/api/v1/admin/reset', { method: 'POST' });
+      window.location.reload();
+    }
+  </script>
+</body>
+</html>
