@@ -16,7 +16,6 @@ BTL_THHT/
 ├── docs/
 │   ├── 01_data_contract_and_ports.md          # [SV1] Giao ước dữ liệu Giai đoạn 1 (DB, Port, JSON A & B)
 │   ├── 02_architecture_design.md              # [SV1] Sơ đồ kiến trúc Mermaid & Phân tích 5 chiều phụ thuộc
-│   ├── 03_sv1_van_dap_notes.md                # [SV1] Cẩm nang câu hỏi & trả lời vấn đáp cá nhân SV1
 │   └── Bao_cao_Tong_hop_Chu_de_10.docx        # [SV1] Báo cáo Word tổng hợp toàn bộ đề tài
 ├── services/
 │   ├── academic_service/                      # [SV1] Dịch vụ Học vụ (Port 5000) + Luồng Phiên bản A
