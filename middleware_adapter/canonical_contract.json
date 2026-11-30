@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CourseRegisteredCanonicalEvent",
+  "description": "Hợp đồng thông điệp chuẩn (Canonical Data Model) cho sự kiện đăng ký học phần - Phiên bản B",
+  "type": "object",
+  "required": [
+    "event_id",
+    "event_type",
+    "schema_version",
+    "timestamp",
+    "correlation_id",
+    "data"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "description": "Định danh duy nhất của sự kiện (dùng làm ma_giao_dich để đảm bảo Idempotency tại Finance)"
+    },
+    "event_type": {
+      "type": "string",
+      "const": "course.registered"
+    },
+    "schema_version": {
+      "type": "string",
+      "default": "1.0"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "correlation_id": {
+      "type": "string",
+      "description": "Mã truy vết xuyên dịch vụ (Distributed Tracing)"
+    },
+    "data": {
+      "type": "object",
+      "required": ["student_id", "course_code", "semester", "credits"],
+      "properties": {
+        "student_id": { "type": "string", "examples": ["B24DCCC232"] },
+        "course_code": { "type": "string", "examples": ["INT1434"] },
+        "semester": { "type": "string", "examples": ["2026-1"] },
+        "credits": { "type": "integer", "minimum": 1, "examples": [3] }
+      },
+      "additionalProperties": true
+    }
+  }
+}
