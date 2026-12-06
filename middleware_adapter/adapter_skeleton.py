@@ -42,6 +42,8 @@ def map_canonical_to_finance_payload(canonical_event: dict[str, Any]) -> dict[st
 
 if __name__ == "__main__":
     print(
-        "[Skeleton SV2] Đây là khung Integration Adapter cho Phiên bản B. "
-        "Xem hướng dẫn chi tiết tại middleware_adapter/README_SV2.md."
+        "[Adapter Skeleton] Chuyển tiếp sang dịch vụ Integration Adapter chính thức (adapter_service.py)..."
     )
+    from middleware_adapter.adapter_service import start_adapter
+
+    start_adapter()
