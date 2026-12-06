@@ -1,0 +1,57 @@
+{
+  "count": 4,
+  "items": [
+    {
+      "created_at": "2026-12-06 17:38:52",
+      "ghi_chu": "Đã đẩy sự kiện Canonical vào RabbitMQ thành công.",
+      "hoc_ky": "2026-1",
+      "id": 12,
+      "ma_giao_dich": "evt-121b6b30-f26f-4912-8abc-6ee362d35e69",
+      "ma_hoc_phan": "INT1434",
+      "ma_sv": "B24DCCC232",
+      "phien_ban": "B",
+      "so_tin_chi": 3,
+      "thoi_gian_phan_hoi_ms": 13.45,
+      "trang_thai_dong_bo": "QUEUED"
+    },
+    {
+      "created_at": "2026-12-06 17:38:52",
+      "ghi_chu": "Đã đẩy sự kiện Canonical vào RabbitMQ thành công.",
+      "hoc_ky": "2026-1",
+      "id": 11,
+      "ma_giao_dich": "evt-c7b18392-ec87-4180-bbb6-808acf7360d1",
+      "ma_hoc_phan": "INT1434",
+      "ma_sv": "B24DCCC232",
+      "phien_ban": "B",
+      "so_tin_chi": 3,
+      "thoi_gian_phan_hoi_ms": 15.42,
+      "trang_thai_dong_bo": "QUEUED"
+    },
+    {
+      "created_at": "2026-12-06 17:38:52",
+      "ghi_chu": "ConnectionRefusedError / ConnectionError: Không thể kết nối trực tiếp tới http://127.0.0.1:5001/api/v1/create-fee. Chi tiết: HTTPConnectionPool(host='127.0.0.1', port=5001): Max retries exceeded with url: /api/v1/create-fee (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=5001): Failed to establish a new connection: [Errno 111] Connection refused\"))",
+      "hoc_ky": "2026-1",
+      "id": 10,
+      "ma_giao_dich": "txA-831aee6eef0b",
+      "ma_hoc_phan": "INT1434",
+      "ma_sv": "B24DCCC232",
+      "phien_ban": "A",
+      "so_tin_chi": 3,
+      "thoi_gian_phan_hoi_ms": 6.56,
+      "trang_thai_dong_bo": "FAILED"
+    },
+    {
+      "created_at": "2026-12-06 17:38:52",
+      "ghi_chu": "ConnectionRefusedError / ConnectionError: Không thể kết nối trực tiếp tới http://127.0.0.1:5001/api/v1/create-fee. Chi tiết: HTTPConnectionPool(host='127.0.0.1', port=5001): Max retries exceeded with url: /api/v1/create-fee (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=5001): Failed to establish a new connection: [Errno 111] Connection refused\"))",
+      "hoc_ky": "2026-1",
+      "id": 9,
+      "ma_giao_dich": "txA-38b3811709aa",
+      "ma_hoc_phan": "INT1434",
+      "ma_sv": "B24DCCC232",
+      "phien_ban": "A",
+      "so_tin_chi": 3,
+      "thoi_gian_phan_hoi_ms": 0.98,
+      "trang_thai_dong_bo": "FAILED"
+    }
+  ]
+}

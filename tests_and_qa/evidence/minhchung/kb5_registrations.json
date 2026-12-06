@@ -1,0 +1,31 @@
+{
+  "count": 2,
+  "items": [
+    {
+      "created_at": "2026-12-06 17:39:24",
+      "ghi_chu": "Đã đẩy sự kiện Canonical vào RabbitMQ thành công.",
+      "hoc_ky": "2026-1",
+      "id": 14,
+      "ma_giao_dich": "evt-0da33ada-5b4f-4e54-b7d9-37b871f7f928",
+      "ma_hoc_phan": "INT1434",
+      "ma_sv": "B24DCCC232",
+      "phien_ban": "B",
+      "so_tin_chi": 3,
+      "thoi_gian_phan_hoi_ms": 25.17,
+      "trang_thai_dong_bo": "QUEUED"
+    },
+    {
+      "created_at": "2026-12-06 17:39:24",
+      "ghi_chu": "Đồng bộ trực tiếp thành công sang Finance (#9). [CẢNH BÁO: Lệch quy tắc nghiệp vụ! Nguồn gửi tự tính 1,500,000đ nhưng biểu phí Finance hiện hành là 1,950,000đ (650,000đ/TC).]",
+      "hoc_ky": "2026-1",
+      "id": 13,
+      "ma_giao_dich": "txA-baaed5994ac3",
+      "ma_hoc_phan": "INT1434",
+      "ma_sv": "B24DCCC232",
+      "phien_ban": "A",
+      "so_tin_chi": 3,
+      "thoi_gian_phan_hoi_ms": 5.15,
+      "trang_thai_dong_bo": "SYNCED"
+    }
+  ]
+}

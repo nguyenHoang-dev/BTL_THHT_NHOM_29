@@ -1,0 +1,8 @@
+{
+  "timestamp": "2026-12-06T17:37:57.892014+07:00",
+  "os": "PRETTY_NAME=\"Ubuntu 24.04.3 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.3 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+  "publisher": "QA override in isolated copy",
+  "queue": "finance.tuition.queue.qa.c4dc24f9",
+  "exchange": "academic.events.qa.c4dc24f9",
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]"
+}

@@ -1,0 +1,741 @@
+[
+  {
+    "case": "kb0",
+    "label": "",
+    "version": "A",
+    "http": 201,
+    "latency_ms": 43.02,
+    "wall_ms": 82.82,
+    "status": "SUCCESS",
+    "finance_http": 201,
+    "error_type": null,
+    "error_message": null,
+    "event_id": null,
+    "response": {
+      "coupling_trace": {
+        "finance_http_status": 201,
+        "finance_response": {
+          "applied_delay_seconds": 0.0,
+          "idempotent_replay": false,
+          "message": "Khởi tạo công nợ học phí thành công.",
+          "record": {
+            "canh_bao_nghiep_vu": null,
+            "created_at": "2026-12-06 17:38:02",
+            "don_gia_ap_dung": 500000,
+            "hoc_ky": "2026-1",
+            "id": 1,
+            "ma_giao_dich": null,
+            "ma_hoc_phan": "INT1434",
+            "ma_sv": "B24DCCC232",
+            "nguon_tao": "VERSION_A_DIRECT",
+            "so_tin_chi": 3,
+            "tong_hoc_phi": 1500000
+          },
+          "schema_mode": "v1_so_tin"
+        },
+        "sent_payload": {
+          "hoc_ky": "2026-1",
+          "hoc_phi": 1500000,
+          "ma_hoc_phan": "INT1434",
+          "ma_sv": "B24DCCC232",
+          "nguon_tao": "VERSION_A_DIRECT",
+          "so_tin": 3
+        },
+        "target_url_hardcoded": "http://127.0.0.1:5001/api/v1/create-fee"
+      },
+      "latency_ms": 43.02,
+      "registration": {
+        "created_at": "2026-12-06 17:38:02",
+        "ghi_chu": "Đồng bộ trực tiếp thành công sang Finance (#1).",
+        "hoc_ky": "2026-1",
+        "id": 1,
+        "ma_giao_dich": "txA-6fc987db66ef",
+        "ma_hoc_phan": "INT1434",
+        "ma_sv": "B24DCCC232",
+        "phien_ban": "A",
+        "so_tin_chi": 3,
+        "thoi_gian_phan_hoi_ms": 43.02,
+        "trang_thai_dong_bo": "SYNCED"
+      },
+      "status": "SUCCESS",
+      "version": "A (Tight Coupling)"
+    }
+  },
+  {
+    "case": "kb0",
+    "label": "",
+    "version": "B",
+    "http": 202,
+    "latency_ms": 159.82,
+    "wall_ms": 285.68,
+    "status": "ACCEPTED",
+    "finance_http": null,
+    "error_type": null,
+    "error_message": null,
+    "event_id": "evt-45c92a74-2b18-4200-951d-b36587c8db3f",
+    "response": {
+      "broker_info": {
+        "confirmed": true,
+        "delivery_mode": 2,
+        "exchange": "academic.events.qa.c4dc24f9",
+        "queue": "finance.tuition.queue.qa.c4dc24f9",
+        "routing_key": "course.registered"
+      },
+      "canonical_event": {
+        "correlation_id": "evt-45c92a74-2b18-4200-951d-b36587c8db3f",
+        "data": {
+          "course_code": "INT1434",
+          "credits": 3,
+          "semester": "2026-1",
+          "student_id": "B24DCCC232"
+        },
+        "event_id": "evt-45c92a74-2b18-4200-951d-b36587c8db3f",
+        "event_type": "course.registered",
+        "schema_version": "1.0",
+        "timestamp": "2026-12-06T17:38:02.939199+07:00"
+      },
+      "latency_ms": 159.82,
+      "registration": {
+        "created_at": "2026-12-06 17:38:03",
+        "ghi_chu": "Đã đẩy sự kiện Canonical vào RabbitMQ thành công.",
+        "hoc_ky": "2026-1",
+        "id": 2,
+        "ma_giao_dich": "evt-45c92a74-2b18-4200-951d-b36587c8db3f",
+        "ma_hoc_phan": "INT1434",
+        "ma_sv": "B24DCCC232",
+        "phien_ban": "B",
+        "so_tin_chi": 3,
+        "thoi_gian_phan_hoi_ms": 159.82,
+        "trang_thai_dong_bo": "QUEUED"
+      },
+      "status": "ACCEPTED",
+      "version": "B (Loose Coupling)"
+    }
+  },
+  {
+    "case": "kb1",
+    "label": "",
+    "version": "A",
+    "http": 502,
+    "latency_ms": 1.29,
+    "wall_ms": 27.09,
+    "status": "FAILED",
+    "finance_http": null,
+    "error_type": "ConnectionRefusedError / ConnectionError",
+    "error_message": "Không thể kết nối trực tiếp tới http://127.0.0.1:5001/api/v1/create-fee. Chi tiết: HTTPConnectionPool(host='127.0.0.1', port=5001): Max retries exceeded with url: /api/v1/create-fee (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=5001): Failed to establish a new connection: [Errno 111] Connection refused\"))",
+    "event_id": null,
+    "response": {
+      "coupling_trace": {
+        "finance_http_status": null,
+        "finance_response": null,
+        "sent_payload": {
+          "hoc_ky": "2026-1",
+          "hoc_phi": 1500000,
+          "ma_hoc_phan": "INT1434",
+          "ma_sv": "B24DCCC232",
+          "nguon_tao": "VERSION_A_DIRECT",
+          "so_tin": 3
+        },
+        "target_url_hardcoded": "http://127.0.0.1:5001/api/v1/create-fee"
+      },
+      "error_message": "Không thể kết nối trực tiếp tới http://127.0.0.1:5001/api/v1/create-fee. Chi tiết: HTTPConnectionPool(host='127.0.0.1', port=5001): Max retries exceeded with url: /api/v1/create-fee (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=5001): Failed to establish a new connection: [Errno 111] Connection refused\"))",
+      "error_type": "ConnectionRefusedError / ConnectionError",
+      "latency_ms": 1.29,
+      "registration": {
+        "created_at": "2026-12-06 17:38:07",
+        "ghi_chu": "ConnectionRefusedError / ConnectionError: Không thể kết nối trực tiếp tới http://127.0.0.1:5001/api/v1/create-fee. Chi tiết: HTTPConnectionPool(host='127.0.0.1', port=5001): Max retries exceeded with url: /api/v1/create-fee (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=5001): Failed to establish a new connection: [Errno 111] Connection refused\"))",
+        "hoc_ky": "2026-1",
+        "id": 3,
+        "ma_giao_dich": "txA-8816a37f0d07",
+        "ma_hoc_phan": "INT1434",
+        "ma_sv": "B24DCCC232",
+        "phien_ban": "A",
+        "so_tin_chi": 3,
+        "thoi_gian_phan_hoi_ms": 1.29,
+        "trang_thai_dong_bo": "FAILED"
+      },
+      "status": "FAILED",
+      "version": "A (Tight Coupling)"
+    }
+  },
+  {
+    "case": "kb1",
+    "label": "",
+    "version": "B",
+    "http": 202,
+    "latency_ms": 46.81,
+    "wall_ms": 113.39,
+    "status": "ACCEPTED",
+    "finance_http": null,
+    "error_type": null,
+    "error_message": null,
+    "event_id": "evt-74b47768-b5f4-4871-a5d6-8af4a91b7757",
+    "response": {
+      "broker_info": {
+        "confirmed": true,
+        "delivery_mode": 2,
+        "exchange": "academic.events.qa.c4dc24f9",
+        "queue": "finance.tuition.queue.qa.c4dc24f9",
+        "routing_key": "course.registered"
+      },
+      "canonical_event": {
+        "correlation_id": "evt-74b47768-b5f4-4871-a5d6-8af4a91b7757",
+        "data": {
+          "course_code": "INT1434",
+          "credits": 3,
+          "semester": "2026-1",
+          "student_id": "B24DCCC232"
+        },
+        "event_id": "evt-74b47768-b5f4-4871-a5d6-8af4a91b7757",
+        "event_type": "course.registered",
+        "schema_version": "1.0",
+        "timestamp": "2026-12-06T17:38:08.021925+07:00"
+      },
+      "latency_ms": 46.81,
+      "registration": {
+        "created_at": "2026-12-06 17:38:08",
+        "ghi_chu": "Đã đẩy sự kiện Canonical vào RabbitMQ thành công.",
+        "hoc_ky": "2026-1",
+        "id": 4,
+        "ma_giao_dich": "evt-74b47768-b5f4-4871-a5d6-8af4a91b7757",
+        "ma_hoc_phan": "INT1434",
+        "ma_sv": "B24DCCC232",
+        "phien_ban": "B",
+        "so_tin_chi": 3,
+        "thoi_gian_phan_hoi_ms": 46.81,
+        "trang_thai_dong_bo": "QUEUED"
+      },
+      "status": "ACCEPTED",
+      "version": "B (Loose Coupling)"
+    }
+  },
+  {
+    "case": "kb2",
+    "label": "",
+    "version": "A",
+    "http": 502,
+    "latency_ms": 2.62,
+    "wall_ms": 65.64,
+    "status": "FAILED",
+    "finance_http": 400,
+    "error_type": "KeyError: 'total_credits'",
+    "error_message": "[HTTP 400] KeyError: 'total_credits': Finance Service yêu cầu trường 'total_credits' (chế độ schema hiện tại: v2_total_credits). Gói tin gửi lên không tương thích cấu trúc dữ liệu!",
+    "event_id": null,
+    "response": {
+      "coupling_trace": {
+        "finance_http_status": 400,
+        "finance_response": {
+          "detail": "Finance Service yêu cầu trường 'total_credits' (chế độ schema hiện tại: v2_total_credits). Gói tin gửi lên không tương thích cấu trúc dữ liệu!",
+          "error": "KeyError: 'total_credits'",
+          "expected_field": "total_credits",
+          "received_fields": [
+            "ma_sv",
+            "ma_hoc_phan",
+            "hoc_ky",
+            "so_tin",
+            "hoc_phi",
+            "nguon_tao"
+          ]
+        },
+        "sent_payload": {
+          "hoc_ky": "2026-1",
+          "hoc_phi": 1500000,
+          "ma_hoc_phan": "INT1434",
+          "ma_sv": "B24DCCC232",
+          "nguon_tao": "VERSION_A_DIRECT",
+          "so_tin": 3
+        },
+        "target_url_hardcoded": "http://127.0.0.1:5001/api/v1/create-fee"
+      },
+      "error_message": "[HTTP 400] KeyError: 'total_credits': Finance Service yêu cầu trường 'total_credits' (chế độ schema hiện tại: v2_total_credits). Gói tin gửi lên không tương thích cấu trúc dữ liệu!",
+      "error_type": "KeyError: 'total_credits'",
+      "latency_ms": 2.62,
+      "registration": {
+        "created_at": "2026-12-06 17:38:17",
+        "ghi_chu": "KeyError: 'total_credits': [HTTP 400] KeyError: 'total_credits': Finance Service yêu cầu trường 'total_credits' (chế độ schema hiện tại: v2_total_credits). Gói tin gửi lên không tương thích cấu trúc dữ liệu!",
+        "hoc_ky": "2026-1",
+        "id": 5,
+        "ma_giao_dich": "txA-7e4256b7eba4",
+        "ma_hoc_phan": "INT1434",
+        "ma_sv": "B24DCCC232",
+        "phien_ban": "A",
+        "so_tin_chi": 3,
+        "thoi_gian_phan_hoi_ms": 2.62,
+        "trang_thai_dong_bo": "FAILED"
+      },
+      "status": "FAILED",
+      "version": "A (Tight Coupling)"
+    }
+  },
+  {
+    "case": "kb2",
+    "label": "",
+    "version": "B",
+    "http": 202,
+    "latency_ms": 156.07,
+    "wall_ms": 277.37,
+    "status": "ACCEPTED",
+    "finance_http": null,
+    "error_type": null,
+    "error_message": null,
+    "event_id": "evt-4ec3e7e7-fb9f-42b6-8cc5-4934119183b0",
+    "response": {
+      "broker_info": {
+        "confirmed": true,
+        "delivery_mode": 2,
+        "exchange": "academic.events.qa.c4dc24f9",
+        "queue": "finance.tuition.queue.qa.c4dc24f9",
+        "routing_key": "course.registered"
+      },
+      "canonical_event": {
+        "correlation_id": "evt-4ec3e7e7-fb9f-42b6-8cc5-4934119183b0",
+        "data": {
+          "course_code": "INT1434",
+          "credits": 3,
+          "semester": "2026-1",
+          "student_id": "B24DCCC232"
+        },
+        "event_id": "evt-4ec3e7e7-fb9f-42b6-8cc5-4934119183b0",
+        "event_type": "course.registered",
+        "schema_version": "1.0",
+        "timestamp": "2026-12-06T17:38:17.820309+07:00"
+      },
+      "latency_ms": 156.07,
+      "registration": {
+        "created_at": "2026-12-06 17:38:17",
+        "ghi_chu": "Đã đẩy sự kiện Canonical vào RabbitMQ thành công.",
+        "hoc_ky": "2026-1",
+        "id": 6,
+        "ma_giao_dich": "evt-4ec3e7e7-fb9f-42b6-8cc5-4934119183b0",
+        "ma_hoc_phan": "INT1434",
+        "ma_sv": "B24DCCC232",
+        "phien_ban": "B",
+        "so_tin_chi": 3,
+        "thoi_gian_phan_hoi_ms": 156.07,
+        "trang_thai_dong_bo": "QUEUED"
+      },
+      "status": "ACCEPTED",
+      "version": "B (Loose Coupling)"
+    }
+  },
+  {
+    "case": "kb3",
+    "label": "",
+    "version": "A",
+    "http": 201,
+    "latency_ms": 10146.23,
+    "wall_ms": 10419.3,
+    "status": "SUCCESS",
+    "finance_http": 201,
+    "error_type": null,
+    "error_message": null,
+    "event_id": null,
+    "response": {
+      "coupling_trace": {
+        "finance_http_status": 201,
+        "finance_response": {
+          "applied_delay_seconds": 10.0,
+          "idempotent_replay": false,
+          "message": "Khởi tạo công nợ học phí thành công.",
+          "record": {
+            "canh_bao_nghiep_vu": null,
+            "created_at": "2026-12-06 17:38:33",
+            "don_gia_ap_dung": 500000,
+            "hoc_ky": "2026-1",
+            "id": 5,
+            "ma_giao_dich": null,
+            "ma_hoc_phan": "INT1434",
+            "ma_sv": "B24DCCC232",
+            "nguon_tao": "VERSION_A_DIRECT",
+            "so_tin_chi": 3,
+            "tong_hoc_phi": 1500000
+          },
+          "schema_mode": "v1_so_tin"
+        },
+        "sent_payload": {
+          "hoc_ky": "2026-1",
+          "hoc_phi": 1500000,
+          "ma_hoc_phan": "INT1434",
+          "ma_sv": "B24DCCC232",
+          "nguon_tao": "VERSION_A_DIRECT",
+          "so_tin": 3
+        },
+        "target_url_hardcoded": "http://127.0.0.1:5001/api/v1/create-fee"
+      },
+      "latency_ms": 10146.23,
+      "registration": {
+        "created_at": "2026-12-06 17:38:33",
+        "ghi_chu": "Đồng bộ trực tiếp thành công sang Finance (#5).",
+        "hoc_ky": "2026-1",
+        "id": 7,
+        "ma_giao_dich": "txA-18909e2f5f2e",
+        "ma_hoc_phan": "INT1434",
+        "ma_sv": "B24DCCC232",
+        "phien_ban": "A",
+        "so_tin_chi": 3,
+        "thoi_gian_phan_hoi_ms": 10146.23,
+        "trang_thai_dong_bo": "SYNCED"
+      },
+      "status": "SUCCESS",
+      "version": "A (Tight Coupling)"
+    }
+  },
+  {
+    "case": "kb3",
+    "label": "",
+    "version": "B",
+    "http": 202,
+    "latency_ms": 269.58,
+    "wall_ms": 664.19,
+    "status": "ACCEPTED",
+    "finance_http": null,
+    "error_type": null,
+    "error_message": null,
+    "event_id": "evt-24d10ea7-77fc-40cd-b27c-ef6ba60da74c",
+    "response": {
+      "broker_info": {
+        "confirmed": true,
+        "delivery_mode": 2,
+        "exchange": "academic.events.qa.c4dc24f9",
+        "queue": "finance.tuition.queue.qa.c4dc24f9",
+        "routing_key": "course.registered"
+      },
+      "canonical_event": {
+        "correlation_id": "evt-24d10ea7-77fc-40cd-b27c-ef6ba60da74c",
+        "data": {
+          "course_code": "INT1434",
+          "credits": 3,
+          "semester": "2026-1",
+          "student_id": "B24DCCC232"
+        },
+        "event_id": "evt-24d10ea7-77fc-40cd-b27c-ef6ba60da74c",
+        "event_type": "course.registered",
+        "schema_version": "1.0",
+        "timestamp": "2026-12-06T17:38:34.272715+07:00"
+      },
+      "latency_ms": 269.58,
+      "registration": {
+        "created_at": "2026-12-06 17:38:34",
+        "ghi_chu": "Đã đẩy sự kiện Canonical vào RabbitMQ thành công.",
+        "hoc_ky": "2026-1",
+        "id": 8,
+        "ma_giao_dich": "evt-24d10ea7-77fc-40cd-b27c-ef6ba60da74c",
+        "ma_hoc_phan": "INT1434",
+        "ma_sv": "B24DCCC232",
+        "phien_ban": "B",
+        "so_tin_chi": 3,
+        "thoi_gian_phan_hoi_ms": 269.58,
+        "trang_thai_dong_bo": "QUEUED"
+      },
+      "status": "ACCEPTED",
+      "version": "B (Loose Coupling)"
+    }
+  },
+  {
+    "case": "kb4",
+    "label": "1",
+    "version": "A",
+    "http": 502,
+    "latency_ms": 0.98,
+    "wall_ms": 9.04,
+    "status": "FAILED",
+    "finance_http": null,
+    "error_type": "ConnectionRefusedError / ConnectionError",
+    "error_message": "Không thể kết nối trực tiếp tới http://127.0.0.1:5001/api/v1/create-fee. Chi tiết: HTTPConnectionPool(host='127.0.0.1', port=5001): Max retries exceeded with url: /api/v1/create-fee (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=5001): Failed to establish a new connection: [Errno 111] Connection refused\"))",
+    "event_id": null,
+    "response": {
+      "coupling_trace": {
+        "finance_http_status": null,
+        "finance_response": null,
+        "sent_payload": {
+          "hoc_ky": "2026-1",
+          "hoc_phi": 1500000,
+          "ma_hoc_phan": "INT1434",
+          "ma_sv": "B24DCCC232",
+          "nguon_tao": "VERSION_A_DIRECT",
+          "so_tin": 3
+        },
+        "target_url_hardcoded": "http://127.0.0.1:5001/api/v1/create-fee"
+      },
+      "error_message": "Không thể kết nối trực tiếp tới http://127.0.0.1:5001/api/v1/create-fee. Chi tiết: HTTPConnectionPool(host='127.0.0.1', port=5001): Max retries exceeded with url: /api/v1/create-fee (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=5001): Failed to establish a new connection: [Errno 111] Connection refused\"))",
+      "error_type": "ConnectionRefusedError / ConnectionError",
+      "latency_ms": 0.98,
+      "registration": {
+        "created_at": "2026-12-06 17:38:52",
+        "ghi_chu": "ConnectionRefusedError / ConnectionError: Không thể kết nối trực tiếp tới http://127.0.0.1:5001/api/v1/create-fee. Chi tiết: HTTPConnectionPool(host='127.0.0.1', port=5001): Max retries exceeded with url: /api/v1/create-fee (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=5001): Failed to establish a new connection: [Errno 111] Connection refused\"))",
+        "hoc_ky": "2026-1",
+        "id": 9,
+        "ma_giao_dich": "txA-38b3811709aa",
+        "ma_hoc_phan": "INT1434",
+        "ma_sv": "B24DCCC232",
+        "phien_ban": "A",
+        "so_tin_chi": 3,
+        "thoi_gian_phan_hoi_ms": 0.98,
+        "trang_thai_dong_bo": "FAILED"
+      },
+      "status": "FAILED",
+      "version": "A (Tight Coupling)"
+    }
+  },
+  {
+    "case": "kb4",
+    "label": "2",
+    "version": "A",
+    "http": 502,
+    "latency_ms": 6.56,
+    "wall_ms": 17.13,
+    "status": "FAILED",
+    "finance_http": null,
+    "error_type": "ConnectionRefusedError / ConnectionError",
+    "error_message": "Không thể kết nối trực tiếp tới http://127.0.0.1:5001/api/v1/create-fee. Chi tiết: HTTPConnectionPool(host='127.0.0.1', port=5001): Max retries exceeded with url: /api/v1/create-fee (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=5001): Failed to establish a new connection: [Errno 111] Connection refused\"))",
+    "event_id": null,
+    "response": {
+      "coupling_trace": {
+        "finance_http_status": null,
+        "finance_response": null,
+        "sent_payload": {
+          "hoc_ky": "2026-1",
+          "hoc_phi": 1500000,
+          "ma_hoc_phan": "INT1434",
+          "ma_sv": "B24DCCC232",
+          "nguon_tao": "VERSION_A_DIRECT",
+          "so_tin": 3
+        },
+        "target_url_hardcoded": "http://127.0.0.1:5001/api/v1/create-fee"
+      },
+      "error_message": "Không thể kết nối trực tiếp tới http://127.0.0.1:5001/api/v1/create-fee. Chi tiết: HTTPConnectionPool(host='127.0.0.1', port=5001): Max retries exceeded with url: /api/v1/create-fee (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=5001): Failed to establish a new connection: [Errno 111] Connection refused\"))",
+      "error_type": "ConnectionRefusedError / ConnectionError",
+      "latency_ms": 6.56,
+      "registration": {
+        "created_at": "2026-12-06 17:38:52",
+        "ghi_chu": "ConnectionRefusedError / ConnectionError: Không thể kết nối trực tiếp tới http://127.0.0.1:5001/api/v1/create-fee. Chi tiết: HTTPConnectionPool(host='127.0.0.1', port=5001): Max retries exceeded with url: /api/v1/create-fee (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=5001): Failed to establish a new connection: [Errno 111] Connection refused\"))",
+        "hoc_ky": "2026-1",
+        "id": 10,
+        "ma_giao_dich": "txA-831aee6eef0b",
+        "ma_hoc_phan": "INT1434",
+        "ma_sv": "B24DCCC232",
+        "phien_ban": "A",
+        "so_tin_chi": 3,
+        "thoi_gian_phan_hoi_ms": 6.56,
+        "trang_thai_dong_bo": "FAILED"
+      },
+      "status": "FAILED",
+      "version": "A (Tight Coupling)"
+    }
+  },
+  {
+    "case": "kb4",
+    "label": "1",
+    "version": "B",
+    "http": 202,
+    "latency_ms": 15.42,
+    "wall_ms": 22.38,
+    "status": "ACCEPTED",
+    "finance_http": null,
+    "error_type": null,
+    "error_message": null,
+    "event_id": "evt-c7b18392-ec87-4180-bbb6-808acf7360d1",
+    "response": {
+      "broker_info": {
+        "confirmed": true,
+        "delivery_mode": 2,
+        "exchange": "academic.events.qa.c4dc24f9",
+        "queue": "finance.tuition.queue.qa.c4dc24f9",
+        "routing_key": "course.registered"
+      },
+      "canonical_event": {
+        "correlation_id": "evt-c7b18392-ec87-4180-bbb6-808acf7360d1",
+        "data": {
+          "course_code": "INT1434",
+          "credits": 3,
+          "semester": "2026-1",
+          "student_id": "B24DCCC232"
+        },
+        "event_id": "evt-c7b18392-ec87-4180-bbb6-808acf7360d1",
+        "event_type": "course.registered",
+        "schema_version": "1.0",
+        "timestamp": "2026-12-06T17:38:52.449003+07:00"
+      },
+      "latency_ms": 15.42,
+      "registration": {
+        "created_at": "2026-12-06 17:38:52",
+        "ghi_chu": "Đã đẩy sự kiện Canonical vào RabbitMQ thành công.",
+        "hoc_ky": "2026-1",
+        "id": 11,
+        "ma_giao_dich": "evt-c7b18392-ec87-4180-bbb6-808acf7360d1",
+        "ma_hoc_phan": "INT1434",
+        "ma_sv": "B24DCCC232",
+        "phien_ban": "B",
+        "so_tin_chi": 3,
+        "thoi_gian_phan_hoi_ms": 15.42,
+        "trang_thai_dong_bo": "QUEUED"
+      },
+      "status": "ACCEPTED",
+      "version": "B (Loose Coupling)"
+    }
+  },
+  {
+    "case": "kb4",
+    "label": "2",
+    "version": "B",
+    "http": 202,
+    "latency_ms": 13.45,
+    "wall_ms": 19.25,
+    "status": "ACCEPTED",
+    "finance_http": null,
+    "error_type": null,
+    "error_message": null,
+    "event_id": "evt-121b6b30-f26f-4912-8abc-6ee362d35e69",
+    "response": {
+      "broker_info": {
+        "confirmed": true,
+        "delivery_mode": 2,
+        "exchange": "academic.events.qa.c4dc24f9",
+        "queue": "finance.tuition.queue.qa.c4dc24f9",
+        "routing_key": "course.registered"
+      },
+      "canonical_event": {
+        "correlation_id": "evt-121b6b30-f26f-4912-8abc-6ee362d35e69",
+        "data": {
+          "course_code": "INT1434",
+          "credits": 3,
+          "semester": "2026-1",
+          "student_id": "B24DCCC232"
+        },
+        "event_id": "evt-121b6b30-f26f-4912-8abc-6ee362d35e69",
+        "event_type": "course.registered",
+        "schema_version": "1.0",
+        "timestamp": "2026-12-06T17:38:52.471733+07:00"
+      },
+      "latency_ms": 13.45,
+      "registration": {
+        "created_at": "2026-12-06 17:38:52",
+        "ghi_chu": "Đã đẩy sự kiện Canonical vào RabbitMQ thành công.",
+        "hoc_ky": "2026-1",
+        "id": 12,
+        "ma_giao_dich": "evt-121b6b30-f26f-4912-8abc-6ee362d35e69",
+        "ma_hoc_phan": "INT1434",
+        "ma_sv": "B24DCCC232",
+        "phien_ban": "B",
+        "so_tin_chi": 3,
+        "thoi_gian_phan_hoi_ms": 13.45,
+        "trang_thai_dong_bo": "QUEUED"
+      },
+      "status": "ACCEPTED",
+      "version": "B (Loose Coupling)"
+    }
+  },
+  {
+    "case": "kb5",
+    "label": "",
+    "version": "A",
+    "http": 201,
+    "latency_ms": 5.15,
+    "wall_ms": 10.72,
+    "status": "SUCCESS",
+    "finance_http": 201,
+    "error_type": null,
+    "error_message": null,
+    "event_id": null,
+    "response": {
+      "coupling_trace": {
+        "finance_http_status": 201,
+        "finance_response": {
+          "applied_delay_seconds": 0.0,
+          "idempotent_replay": false,
+          "message": "Khởi tạo công nợ học phí thành công.",
+          "record": {
+            "canh_bao_nghiep_vu": "Lệch quy tắc nghiệp vụ! Nguồn gửi tự tính 1,500,000đ nhưng biểu phí Finance hiện hành là 1,950,000đ (650,000đ/TC).",
+            "created_at": "2026-12-06 17:39:24",
+            "don_gia_ap_dung": 500000,
+            "hoc_ky": "2026-1",
+            "id": 9,
+            "ma_giao_dich": null,
+            "ma_hoc_phan": "INT1434",
+            "ma_sv": "B24DCCC232",
+            "nguon_tao": "VERSION_A_DIRECT",
+            "so_tin_chi": 3,
+            "tong_hoc_phi": 1500000
+          },
+          "schema_mode": "v1_so_tin"
+        },
+        "sent_payload": {
+          "hoc_ky": "2026-1",
+          "hoc_phi": 1500000,
+          "ma_hoc_phan": "INT1434",
+          "ma_sv": "B24DCCC232",
+          "nguon_tao": "VERSION_A_DIRECT",
+          "so_tin": 3
+        },
+        "target_url_hardcoded": "http://127.0.0.1:5001/api/v1/create-fee"
+      },
+      "latency_ms": 5.15,
+      "registration": {
+        "created_at": "2026-12-06 17:39:24",
+        "ghi_chu": "Đồng bộ trực tiếp thành công sang Finance (#9). [CẢNH BÁO: Lệch quy tắc nghiệp vụ! Nguồn gửi tự tính 1,500,000đ nhưng biểu phí Finance hiện hành là 1,950,000đ (650,000đ/TC).]",
+        "hoc_ky": "2026-1",
+        "id": 13,
+        "ma_giao_dich": "txA-baaed5994ac3",
+        "ma_hoc_phan": "INT1434",
+        "ma_sv": "B24DCCC232",
+        "phien_ban": "A",
+        "so_tin_chi": 3,
+        "thoi_gian_phan_hoi_ms": 5.15,
+        "trang_thai_dong_bo": "SYNCED"
+      },
+      "status": "SUCCESS",
+      "version": "A (Tight Coupling)"
+    }
+  },
+  {
+    "case": "kb5",
+    "label": "",
+    "version": "B",
+    "http": 202,
+    "latency_ms": 25.17,
+    "wall_ms": 34.79,
+    "status": "ACCEPTED",
+    "finance_http": null,
+    "error_type": null,
+    "error_message": null,
+    "event_id": "evt-0da33ada-5b4f-4e54-b7d9-37b871f7f928",
+    "response": {
+      "broker_info": {
+        "confirmed": true,
+        "delivery_mode": 2,
+        "exchange": "academic.events.qa.c4dc24f9",
+        "queue": "finance.tuition.queue.qa.c4dc24f9",
+        "routing_key": "course.registered"
+      },
+      "canonical_event": {
+        "correlation_id": "evt-0da33ada-5b4f-4e54-b7d9-37b871f7f928",
+        "data": {
+          "course_code": "INT1434",
+          "credits": 3,
+          "semester": "2026-1",
+          "student_id": "B24DCCC232"
+        },
+        "event_id": "evt-0da33ada-5b4f-4e54-b7d9-37b871f7f928",
+        "event_type": "course.registered",
+        "schema_version": "1.0",
+        "timestamp": "2026-12-06T17:39:24.410869+07:00"
+      },
+      "latency_ms": 25.17,
+      "registration": {
+        "created_at": "2026-12-06 17:39:24",
+        "ghi_chu": "Đã đẩy sự kiện Canonical vào RabbitMQ thành công.",
+        "hoc_ky": "2026-1",
+        "id": 14,
+        "ma_giao_dich": "evt-0da33ada-5b4f-4e54-b7d9-37b871f7f928",
+        "ma_hoc_phan": "INT1434",
+        "ma_sv": "B24DCCC232",
+        "phien_ban": "B",
+        "so_tin_chi": 3,
+        "thoi_gian_phan_hoi_ms": 25.17,
+        "trang_thai_dong_bo": "QUEUED"
+      },
+      "status": "ACCEPTED",
+      "version": "B (Loose Coupling)"
+    }
+  }
+]
