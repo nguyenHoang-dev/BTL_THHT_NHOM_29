@@ -1,0 +1,122 @@
+{
+  "consumer_details": [
+    {
+      "arguments": {},
+      "channel_details": {
+        "connection_name": "172.18.0.1:54134 -> 172.18.0.2:5672",
+        "name": "172.18.0.1:54134 -> 172.18.0.2:5672 (1)",
+        "node": "rabbit@252cc952b7d9",
+        "number": 1,
+        "peer_host": "172.18.0.1",
+        "peer_port": 54134,
+        "user": "guest"
+      },
+      "ack_required": true,
+      "active": true,
+      "activity_status": "up",
+      "consumer_tag": "ctag1.fa0e3f5ec08d48d28c5dbbcf5afb2c66",
+      "consumer_timeout": 1800000,
+      "exclusive": false,
+      "prefetch_count": 1,
+      "queue": {
+        "name": "finance.tuition.queue.qa.c4dc24f9",
+        "vhost": "/"
+      }
+    }
+  ],
+  "arguments": {},
+  "auto_delete": false,
+  "consumer_capacity": 0.9685156737507432,
+  "consumer_utilisation": 0.968515717397257,
+  "consumers": 1,
+  "deliveries": [],
+  "durable": true,
+  "effective_policy_definition": {},
+  "exclusive": false,
+  "exclusive_consumer_tag": null,
+  "garbage_collection": {
+    "fullsweep_after": 65535,
+    "max_heap_size": 0,
+    "min_bin_vheap_size": 46422,
+    "min_heap_size": 233,
+    "minor_gcs": 2
+  },
+  "head_message_timestamp": null,
+  "incoming": [],
+  "memory": 109968,
+  "message_bytes": 0,
+  "message_bytes_paged_out": 0,
+  "message_bytes_persistent": 0,
+  "message_bytes_ram": 0,
+  "message_bytes_ready": 0,
+  "message_bytes_unacknowledged": 0,
+  "message_stats": {
+    "ack": 6,
+    "ack_details": {
+      "rate": 0.0
+    },
+    "deliver": 14,
+    "deliver_details": {
+      "rate": 0.0
+    },
+    "deliver_get": 14,
+    "deliver_get_details": {
+      "rate": 0.0
+    },
+    "deliver_no_ack": 0,
+    "deliver_no_ack_details": {
+      "rate": 0.0
+    },
+    "get": 0,
+    "get_details": {
+      "rate": 0.0
+    },
+    "get_empty": 0,
+    "get_empty_details": {
+      "rate": 0.0
+    },
+    "get_no_ack": 0,
+    "get_no_ack_details": {
+      "rate": 0.0
+    },
+    "publish": 5,
+    "publish_details": {
+      "rate": 0.0
+    },
+    "redeliver": 8,
+    "redeliver_details": {
+      "rate": 0.0
+    }
+  },
+  "messages": 0,
+  "messages_details": {
+    "rate": -0.4
+  },
+  "messages_paged_out": 0,
+  "messages_persistent": 0,
+  "messages_ram": 0,
+  "messages_ready": 0,
+  "messages_ready_details": {
+    "rate": -0.2
+  },
+  "messages_ready_ram": 0,
+  "messages_unacknowledged": 0,
+  "messages_unacknowledged_details": {
+    "rate": -0.2
+  },
+  "messages_unacknowledged_ram": 0,
+  "name": "finance.tuition.queue.qa.c4dc24f9",
+  "node": "rabbit@252cc952b7d9",
+  "operator_policy": null,
+  "policy": null,
+  "recoverable_slaves": null,
+  "reductions": 52017,
+  "reductions_details": {
+    "rate": 577.2
+  },
+  "single_active_consumer_tag": null,
+  "state": "running",
+  "storage_version": 1,
+  "type": "classic",
+  "vhost": "/"
+}

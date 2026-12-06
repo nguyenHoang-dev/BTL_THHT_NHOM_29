@@ -1,0 +1,31 @@
+{
+  "count": 2,
+  "items": [
+    {
+      "created_at": "2026-12-06 17:38:34",
+      "ghi_chu": "Đã đẩy sự kiện Canonical vào RabbitMQ thành công.",
+      "hoc_ky": "2026-1",
+      "id": 8,
+      "ma_giao_dich": "evt-24d10ea7-77fc-40cd-b27c-ef6ba60da74c",
+      "ma_hoc_phan": "INT1434",
+      "ma_sv": "B24DCCC232",
+      "phien_ban": "B",
+      "so_tin_chi": 3,
+      "thoi_gian_phan_hoi_ms": 269.58,
+      "trang_thai_dong_bo": "QUEUED"
+    },
+    {
+      "created_at": "2026-12-06 17:38:33",
+      "ghi_chu": "Đồng bộ trực tiếp thành công sang Finance (#5).",
+      "hoc_ky": "2026-1",
+      "id": 7,
+      "ma_giao_dich": "txA-18909e2f5f2e",
+      "ma_hoc_phan": "INT1434",
+      "ma_sv": "B24DCCC232",
+      "phien_ban": "A",
+      "so_tin_chi": 3,
+      "thoi_gian_phan_hoi_ms": 10146.23,
+      "trang_thai_dong_bo": "SYNCED"
+    }
+  ]
+}

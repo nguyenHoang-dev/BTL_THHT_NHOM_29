@@ -1,0 +1,28 @@
+[
+  {
+    "canh_bao_nghiep_vu": null,
+    "created_at": "2026-12-06 17:39:24",
+    "don_gia_ap_dung": 650000,
+    "hoc_ky": "2026-1",
+    "id": 10,
+    "ma_giao_dich": "evt-0da33ada-5b4f-4e54-b7d9-37b871f7f928",
+    "ma_hoc_phan": "INT1434",
+    "ma_sv": "B24DCCC232",
+    "nguon_tao": "VERSION_B_ADAPTER",
+    "so_tin_chi": 3,
+    "tong_hoc_phi": 1950000
+  },
+  {
+    "canh_bao_nghiep_vu": "Lệch quy tắc nghiệp vụ! Nguồn gửi tự tính 1,500,000đ nhưng biểu phí Finance hiện hành là 1,950,000đ (650,000đ/TC).",
+    "created_at": "2026-12-06 17:39:24",
+    "don_gia_ap_dung": 500000,
+    "hoc_ky": "2026-1",
+    "id": 9,
+    "ma_giao_dich": null,
+    "ma_hoc_phan": "INT1434",
+    "ma_sv": "B24DCCC232",
+    "nguon_tao": "VERSION_A_DIRECT",
+    "so_tin_chi": 3,
+    "tong_hoc_phi": 1500000
+  }
+]

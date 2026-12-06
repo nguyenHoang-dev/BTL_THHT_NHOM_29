@@ -1,0 +1,13 @@
+{
+  "correlation_id": "evt-0da33ada-5b4f-4e54-b7d9-37b871f7f928",
+  "data": {
+    "course_code": "INT1434",
+    "credits": 3,
+    "semester": "2026-1",
+    "student_id": "B24DCCC232"
+  },
+  "event_id": "evt-0da33ada-5b4f-4e54-b7d9-37b871f7f928",
+  "event_type": "course.registered",
+  "schema_version": "1.0",
+  "timestamp": "2026-12-06T17:39:24.410869+07:00"
+}

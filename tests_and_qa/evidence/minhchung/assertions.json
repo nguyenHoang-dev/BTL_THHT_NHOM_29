@@ -1,0 +1,164 @@
+[
+  {
+    "case": "kb0",
+    "check": "A  HTTP 201",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "case": "kb0",
+    "check": "B  HTTP 202",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "case": "kb0",
+    "check": "2 công nợ 1.500.000",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "case": "kb1",
+    "check": "A  HTTP 502",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "case": "kb1",
+    "check": "A ConnectionError",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "case": "kb1",
+    "check": "B  HTTP 202",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "case": "kb1",
+    "check": "B đồng bộ sau đổi URL",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "case": "kb2",
+    "check": "A  HTTP 502",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "case": "kb2",
+    "check": "Finance HTTP 400 / KeyError",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "case": "kb2",
+    "check": "B  HTTP 202",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "case": "kb2",
+    "check": "B đồng bộ sau đổi mapping",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "case": "kb3",
+    "check": "A  HTTP 201",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "case": "kb3",
+    "check": "B  HTTP 202",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "case": "kb3",
+    "check": "A >= 10s",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "case": "kb3",
+    "check": "B nhanh hơn A",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "case": "kb3",
+    "check": "B cuối cùng ghi sổ",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "case": "kb4",
+    "check": "A 1 HTTP 502",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "case": "kb4",
+    "check": "A 2 HTTP 502",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "case": "kb4",
+    "check": "B 1 HTTP 202",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "case": "kb4",
+    "check": "B 2 HTTP 202",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "case": "kb4",
+    "check": "2 thông điệp (ready + unacked), durable",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "case": "kb4",
+    "check": "Chỉ 2 giao dịch B được phục hồi",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "case": "kb5",
+    "check": "A  HTTP 201",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "case": "kb5",
+    "check": "B  HTTP 202",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "case": "kb5",
+    "check": "A sai 1.500.000 và cảnh báo",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "case": "kb5",
+    "check": "B đúng 1.950.000",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "case": "kb5",
+    "check": "Replay cùng event_id không cộng trùng",
+    "pass": true,
+    "detail": ""
+  }
+]

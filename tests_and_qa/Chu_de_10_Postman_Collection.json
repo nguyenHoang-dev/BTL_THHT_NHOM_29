@@ -1,0 +1,1277 @@
+{
+  "info": {
+    "name": "Chủ đề 10 – SV3 – A/B QA",
+    "description": "Thực hiện thủ công từng request; kiểm tra điều kiện trước khi reset. Chỉ chạy trên dữ liệu demo. Phiên bản B cần publisher đã triển khai.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "academic",
+      "value": "http://127.0.0.1:5000"
+    },
+    {
+      "key": "finance",
+      "value": "http://127.0.0.1:5001"
+    },
+    {
+      "key": "finance_new",
+      "value": "http://127.0.0.1:5002"
+    },
+    {
+      "key": "rabbit",
+      "value": "http://127.0.0.1:15672"
+    },
+    {
+      "key": "queue",
+      "value": "finance.tuition.queue"
+    },
+    {
+      "key": "rabbit_user",
+      "value": "guest"
+    },
+    {
+      "key": "rabbit_pass",
+      "value": "guest"
+    },
+    {
+      "key": "event_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "0. Reset & Baseline",
+      "description": "Chạy tuần tự, chờ queue rỗng trước reset; không dùng Runner liên tục cho thao tác thủ công.",
+      "item": [
+        {
+          "name": "Reset Academic",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{academic}}/api/v1/admin/reset",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "console.log(\"client_ms\", pm.response.responseTime);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reset Finance",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{finance}}/api/v1/admin/reset",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "console.log(\"client_ms\", pm.response.responseTime);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "A ",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{academic}}/api/v1/version-a/register",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ma_sv\": \"B24DCCC232\",\n  \"ma_hoc_phan\": \"INT1434\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "console.log(\"client_ms\", pm.response.responseTime);",
+                  "const b=pm.response.json(); console.log(\"latency_ms\",b.latency_ms, \"error\",b.error_type,b.error_message); "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B ",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{academic}}/api/v1/version-b/register",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ma_sv\": \"B24DCCC232\",\n  \"ma_hoc_phan\": \"INT1434\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 202\", () => pm.response.to.have.status(202));",
+                  "console.log(\"client_ms\", pm.response.responseTime);",
+                  "const b=pm.response.json(); console.log(\"latency_ms\",b.latency_ms, \"error\",b.error_type,b.error_message); pm.test(\"Canonical event\",()=>pm.expect(b.canonical_event.data.credits).to.eql(3)); pm.collectionVariables.set(\"event_id\", b.canonical_event.event_id); "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Kiểm tra sổ cái",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{finance}}/api/v1/fees",
+            "description": "Chờ Adapter ghi sổ rồi gửi request."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "console.log(\"client_ms\", pm.response.responseTime);",
+                  "const b=pm.response.json(); console.log(b); pm.test(\"B event in ledger\",()=>pm.expect(b.items.some(x=>x.ma_giao_dich===pm.collectionVariables.get(\"event_id\"))).to.be.true); pm.test(\"2 khoản 1.500.000\",()=>{pm.expect(b.count).to.eql(2);pm.expect(b.items.every(x=>x.tong_hoc_phi===1500000)).to.be.true;});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "1. Đổi địa chỉ Port",
+      "description": "Sau reset: Ctrl+C Finance, chạy --port 5002. Gửi A và B, sau đó sửa FINANCE_TARGET_URL trong .env sang 5002. Chờ đồng bộ, kiểm tra sổ. Khôi phục port 5001 và .env trước folder 2.",
+      "item": [
+        {
+          "name": "Reset Academic",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{academic}}/api/v1/admin/reset",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "console.log(\"client_ms\", pm.response.responseTime);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reset Finance",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{finance}}/api/v1/admin/reset",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "console.log(\"client_ms\", pm.response.responseTime);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "A port 5001 tắt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{academic}}/api/v1/version-a/register",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ma_sv\": \"B24DCCC232\",\n  \"ma_hoc_phan\": \"INT1434\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 502\", () => pm.response.to.have.status(502));",
+                  "console.log(\"client_ms\", pm.response.responseTime);",
+                  "const b=pm.response.json(); console.log(\"latency_ms\",b.latency_ms, \"error\",b.error_type,b.error_message); pm.test(\"FAILED\",()=>pm.expect(b.status).to.eql(\"FAILED\")); pm.test(\"ConnectionError\",()=>pm.expect(b.error_type).to.include(\"ConnectionError\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B port 5002",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{academic}}/api/v1/version-b/register",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ma_sv\": \"B24DCCC232\",\n  \"ma_hoc_phan\": \"INT1434\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 202\", () => pm.response.to.have.status(202));",
+                  "console.log(\"client_ms\", pm.response.responseTime);",
+                  "const b=pm.response.json(); console.log(\"latency_ms\",b.latency_ms, \"error\",b.error_type,b.error_message); pm.test(\"Canonical event\",()=>pm.expect(b.canonical_event.data.credits).to.eql(3)); pm.collectionVariables.set(\"event_id\", b.canonical_event.event_id); "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Kiểm tra sổ cái",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{finance_new}}/api/v1/fees",
+            "description": "Chờ Adapter ghi sổ rồi gửi request."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "console.log(\"client_ms\", pm.response.responseTime);",
+                  "const b=pm.response.json(); console.log(b); pm.test(\"B event in ledger\",()=>pm.expect(b.items.some(x=>x.ma_giao_dich===pm.collectionVariables.get(\"event_id\"))).to.be.true); "
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Đổi Schema dữ liệu",
+      "description": "Sau B, sửa FINANCE_CREDITS_FIELD_NAME=total_credits trong .env; chờ queue rỗng. Khôi phục mapping so_tin trước folder 3.",
+      "item": [
+        {
+          "name": "Reset Academic",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{academic}}/api/v1/admin/reset",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "console.log(\"client_ms\", pm.response.responseTime);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reset Finance",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{finance}}/api/v1/admin/reset",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "console.log(\"client_ms\", pm.response.responseTime);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Thiết lập biến động",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{finance}}/api/v1/simulation/config",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schema_mode\": \"v2_total_credits\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "console.log(\"client_ms\", pm.response.responseTime);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "A schema",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{academic}}/api/v1/version-a/register",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ma_sv\": \"B24DCCC232\",\n  \"ma_hoc_phan\": \"INT1434\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 502\", () => pm.response.to.have.status(502));",
+                  "console.log(\"client_ms\", pm.response.responseTime);",
+                  "const b=pm.response.json(); console.log(\"latency_ms\",b.latency_ms, \"error\",b.error_type,b.error_message); pm.test(\"FAILED\",()=>pm.expect(b.status).to.eql(\"FAILED\")); pm.test(\"Finance 400\",()=>pm.expect(b.coupling_trace.finance_http_status).to.eql(400)); pm.test(\"KeyError\",()=>pm.expect(b.error_type).to.include(\"total_credits\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B ",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{academic}}/api/v1/version-b/register",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ma_sv\": \"B24DCCC232\",\n  \"ma_hoc_phan\": \"INT1434\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 202\", () => pm.response.to.have.status(202));",
+                  "console.log(\"client_ms\", pm.response.responseTime);",
+                  "const b=pm.response.json(); console.log(\"latency_ms\",b.latency_ms, \"error\",b.error_type,b.error_message); pm.test(\"Canonical event\",()=>pm.expect(b.canonical_event.data.credits).to.eql(3)); pm.collectionVariables.set(\"event_id\", b.canonical_event.event_id); "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Kiểm tra sổ cái",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{finance}}/api/v1/fees",
+            "description": "Chờ Adapter ghi sổ rồi gửi request."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "console.log(\"client_ms\", pm.response.responseTime);",
+                  "const b=pm.response.json(); console.log(b); pm.test(\"B event in ledger\",()=>pm.expect(b.items.some(x=>x.ma_giao_dich===pm.collectionVariables.get(\"event_id\"))).to.be.true); "
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Tăng độ trễ 10s",
+      "description": "Chờ B xử lý tối thiểu 10s hoặc poll; không reset khi message đang chờ.",
+      "item": [
+        {
+          "name": "Reset Academic",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{academic}}/api/v1/admin/reset",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "console.log(\"client_ms\", pm.response.responseTime);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reset Finance",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{finance}}/api/v1/admin/reset",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "console.log(\"client_ms\", pm.response.responseTime);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Thiết lập biến động",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{finance}}/api/v1/simulation/config",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schema_mode\": \"v1_so_tin\",\n  \"delay_seconds\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "console.log(\"client_ms\", pm.response.responseTime);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "A delay",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{academic}}/api/v1/version-a/register",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ma_sv\": \"B24DCCC232\",\n  \"ma_hoc_phan\": \"INT1434\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "console.log(\"client_ms\", pm.response.responseTime);",
+                  "const b=pm.response.json(); console.log(\"latency_ms\",b.latency_ms, \"error\",b.error_type,b.error_message); pm.test(\"A latency >= 10s\",()=>pm.expect(b.latency_ms).to.be.at.least(10000)); pm.collectionVariables.set(\"a_delay\",b.latency_ms);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B delay",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{academic}}/api/v1/version-b/register",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ma_sv\": \"B24DCCC232\",\n  \"ma_hoc_phan\": \"INT1434\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 202\", () => pm.response.to.have.status(202));",
+                  "console.log(\"client_ms\", pm.response.responseTime);",
+                  "const b=pm.response.json(); console.log(\"latency_ms\",b.latency_ms, \"error\",b.error_type,b.error_message); pm.test(\"Canonical event\",()=>pm.expect(b.canonical_event.data.credits).to.eql(3)); pm.collectionVariables.set(\"event_id\", b.canonical_event.event_id); pm.test(\"B nhanh hơn A\",()=>pm.expect(b.latency_ms).to.be.below(Number(pm.collectionVariables.get(\"a_delay\"))));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Kiểm tra sổ cái",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{finance}}/api/v1/fees",
+            "description": "Chờ Adapter ghi sổ rồi gửi request."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "console.log(\"client_ms\", pm.response.responseTime);",
+                  "const b=pm.response.json(); console.log(b); pm.test(\"B event in ledger\",()=>pm.expect(b.items.some(x=>x.ma_giao_dich===pm.collectionVariables.get(\"event_id\"))).to.be.true); "
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. Tắt/Bật Finance",
+      "description": "Sau reset, dừng Finance hoàn toàn; gửi 4 yêu cầu, chờ queue metrics cập nhật, chụp Management. Bật Finance 5001, chờ queue rỗng rồi kiểm tra sổ.",
+      "item": [
+        {
+          "name": "Reset Academic",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{academic}}/api/v1/admin/reset",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "console.log(\"client_ms\", pm.response.responseTime);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reset Finance",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{finance}}/api/v1/admin/reset",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "console.log(\"client_ms\", pm.response.responseTime);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "A offline 1",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{academic}}/api/v1/version-a/register",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ma_sv\": \"B24DCCC232\",\n  \"ma_hoc_phan\": \"INT1434\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 502\", () => pm.response.to.have.status(502));",
+                  "console.log(\"client_ms\", pm.response.responseTime);",
+                  "const b=pm.response.json(); console.log(\"latency_ms\",b.latency_ms, \"error\",b.error_type,b.error_message); pm.test(\"FAILED\",()=>pm.expect(b.status).to.eql(\"FAILED\")); pm.test(\"ConnectionError\",()=>pm.expect(b.error_type).to.include(\"ConnectionError\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "A offline 2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{academic}}/api/v1/version-a/register",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ma_sv\": \"B24DCCC232\",\n  \"ma_hoc_phan\": \"INT1434\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 502\", () => pm.response.to.have.status(502));",
+                  "console.log(\"client_ms\", pm.response.responseTime);",
+                  "const b=pm.response.json(); console.log(\"latency_ms\",b.latency_ms, \"error\",b.error_type,b.error_message); pm.test(\"FAILED\",()=>pm.expect(b.status).to.eql(\"FAILED\")); pm.test(\"ConnectionError\",()=>pm.expect(b.error_type).to.include(\"ConnectionError\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B offline 1",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{academic}}/api/v1/version-b/register",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ma_sv\": \"B24DCCC232\",\n  \"ma_hoc_phan\": \"INT1434\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 202\", () => pm.response.to.have.status(202));",
+                  "console.log(\"client_ms\", pm.response.responseTime);",
+                  "const b=pm.response.json(); console.log(\"latency_ms\",b.latency_ms, \"error\",b.error_type,b.error_message); pm.test(\"Canonical event\",()=>pm.expect(b.canonical_event.data.credits).to.eql(3)); pm.collectionVariables.set(\"event_id\", b.canonical_event.event_id); "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B offline 2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{academic}}/api/v1/version-b/register",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ma_sv\": \"B24DCCC232\",\n  \"ma_hoc_phan\": \"INT1434\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 202\", () => pm.response.to.have.status(202));",
+                  "console.log(\"client_ms\", pm.response.responseTime);",
+                  "const b=pm.response.json(); console.log(\"latency_ms\",b.latency_ms, \"error\",b.error_type,b.error_message); pm.test(\"Canonical event\",()=>pm.expect(b.canonical_event.data.credits).to.eql(3)); pm.collectionVariables.set(\"event_id\", b.canonical_event.event_id); "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "RabbitMQ queue đang chờ",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{rabbit}}/api/queues/%2F/{{queue}}",
+            "description": "",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{rabbit_user}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{rabbit_pass}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "console.log(\"client_ms\", pm.response.responseTime);",
+                  "const b=pm.response.json(); pm.test(\"2 messages, durable\",()=>{pm.expect(b.messages).to.eql(2);pm.expect(b.durable).to.eql(true);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Kiểm tra sổ cái",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{finance}}/api/v1/fees",
+            "description": "Chờ Adapter ghi sổ rồi gửi request."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "console.log(\"client_ms\", pm.response.responseTime);",
+                  "const b=pm.response.json(); console.log(b); pm.test(\"Chỉ 2 bản B\",()=>{pm.expect(b.count).to.eql(2);pm.expect(b.items.every(x=>x.nguon_tao===\"VERSION_B_ADAPTER\")).to.be.true;});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5. Đổi quy tắc đơn giá",
+      "description": "Benchmark Python phát lại cùng event_id qua AMQP để kiểm chứng idempotency. Không gọi register lần nữa vì nó tạo event mới.",
+      "item": [
+        {
+          "name": "Reset Academic",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{academic}}/api/v1/admin/reset",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "console.log(\"client_ms\", pm.response.responseTime);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reset Finance",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{finance}}/api/v1/admin/reset",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "console.log(\"client_ms\", pm.response.responseTime);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Đổi đơn giá 650.000",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{finance}}/api/v1/pricing",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"don_gia_tin_chi\": 650000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "console.log(\"client_ms\", pm.response.responseTime);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "A ",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{academic}}/api/v1/version-a/register",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ma_sv\": \"B24DCCC232\",\n  \"ma_hoc_phan\": \"INT1434\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "console.log(\"client_ms\", pm.response.responseTime);",
+                  "const b=pm.response.json(); console.log(\"latency_ms\",b.latency_ms, \"error\",b.error_type,b.error_message); "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B ",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{academic}}/api/v1/version-b/register",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ma_sv\": \"B24DCCC232\",\n  \"ma_hoc_phan\": \"INT1434\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 202\", () => pm.response.to.have.status(202));",
+                  "console.log(\"client_ms\", pm.response.responseTime);",
+                  "const b=pm.response.json(); console.log(\"latency_ms\",b.latency_ms, \"error\",b.error_type,b.error_message); pm.test(\"Canonical event\",()=>pm.expect(b.canonical_event.data.credits).to.eql(3)); pm.collectionVariables.set(\"event_id\", b.canonical_event.event_id); "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Kiểm tra sổ cái",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{finance}}/api/v1/fees",
+            "description": "Chờ Adapter ghi sổ rồi gửi request."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "console.log(\"client_ms\", pm.response.responseTime);",
+                  "const b=pm.response.json(); console.log(b); const a=b.items.find(x=>x.nguon_tao===\"VERSION_A_DIRECT\");const z=b.items.find(x=>x.ma_giao_dich===pm.collectionVariables.get(\"event_id\")); pm.test(\"A sai, B đúng\",()=>{pm.expect(a.tong_hoc_phi).to.eql(1500000);pm.expect(a.canh_bao_nghiep_vu).to.be.ok;pm.expect(z.tong_hoc_phi).to.eql(1950000);});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

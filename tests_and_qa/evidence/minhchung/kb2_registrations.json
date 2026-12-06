@@ -1,0 +1,31 @@
+{
+  "count": 2,
+  "items": [
+    {
+      "created_at": "2026-12-06 17:38:17",
+      "ghi_chu": "Đã đẩy sự kiện Canonical vào RabbitMQ thành công.",
+      "hoc_ky": "2026-1",
+      "id": 6,
+      "ma_giao_dich": "evt-4ec3e7e7-fb9f-42b6-8cc5-4934119183b0",
+      "ma_hoc_phan": "INT1434",
+      "ma_sv": "B24DCCC232",
+      "phien_ban": "B",
+      "so_tin_chi": 3,
+      "thoi_gian_phan_hoi_ms": 156.07,
+      "trang_thai_dong_bo": "QUEUED"
+    },
+    {
+      "created_at": "2026-12-06 17:38:17",
+      "ghi_chu": "KeyError: 'total_credits': [HTTP 400] KeyError: 'total_credits': Finance Service yêu cầu trường 'total_credits' (chế độ schema hiện tại: v2_total_credits). Gói tin gửi lên không tương thích cấu trúc dữ liệu!",
+      "hoc_ky": "2026-1",
+      "id": 5,
+      "ma_giao_dich": "txA-7e4256b7eba4",
+      "ma_hoc_phan": "INT1434",
+      "ma_sv": "B24DCCC232",
+      "phien_ban": "A",
+      "so_tin_chi": 3,
+      "thoi_gian_phan_hoi_ms": 2.62,
+      "trang_thai_dong_bo": "FAILED"
+    }
+  ]
+}

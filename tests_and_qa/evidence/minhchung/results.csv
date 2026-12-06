@@ -1,0 +1,15 @@
+﻿case,label,version,http,latency_ms,wall_ms,status,finance_http,error_type,error_message,event_id
+kb0,,A,201,43.02,82.82,SUCCESS,201,,,
+kb0,,B,202,159.82,285.68,ACCEPTED,,,,evt-45c92a74-2b18-4200-951d-b36587c8db3f
+kb1,,A,502,1.29,27.09,FAILED,,ConnectionRefusedError / ConnectionError,"Không thể kết nối trực tiếp tới http://127.0.0.1:5001/api/v1/create-fee. Chi tiết: HTTPConnectionPool(host='127.0.0.1', port=5001): Max retries exceeded with url: /api/v1/create-fee (Caused by NewConnectionError(""HTTPConnection(host='127.0.0.1', port=5001): Failed to establish a new connection: [Errno 111] Connection refused""))",
+kb1,,B,202,46.81,113.39,ACCEPTED,,,,evt-74b47768-b5f4-4871-a5d6-8af4a91b7757
+kb2,,A,502,2.62,65.64,FAILED,400,KeyError: 'total_credits',[HTTP 400] KeyError: 'total_credits': Finance Service yêu cầu trường 'total_credits' (chế độ schema hiện tại: v2_total_credits). Gói tin gửi lên không tương thích cấu trúc dữ liệu!,
+kb2,,B,202,156.07,277.37,ACCEPTED,,,,evt-4ec3e7e7-fb9f-42b6-8cc5-4934119183b0
+kb3,,A,201,10146.23,10419.3,SUCCESS,201,,,
+kb3,,B,202,269.58,664.19,ACCEPTED,,,,evt-24d10ea7-77fc-40cd-b27c-ef6ba60da74c
+kb4,1,A,502,0.98,9.04,FAILED,,ConnectionRefusedError / ConnectionError,"Không thể kết nối trực tiếp tới http://127.0.0.1:5001/api/v1/create-fee. Chi tiết: HTTPConnectionPool(host='127.0.0.1', port=5001): Max retries exceeded with url: /api/v1/create-fee (Caused by NewConnectionError(""HTTPConnection(host='127.0.0.1', port=5001): Failed to establish a new connection: [Errno 111] Connection refused""))",
+kb4,2,A,502,6.56,17.13,FAILED,,ConnectionRefusedError / ConnectionError,"Không thể kết nối trực tiếp tới http://127.0.0.1:5001/api/v1/create-fee. Chi tiết: HTTPConnectionPool(host='127.0.0.1', port=5001): Max retries exceeded with url: /api/v1/create-fee (Caused by NewConnectionError(""HTTPConnection(host='127.0.0.1', port=5001): Failed to establish a new connection: [Errno 111] Connection refused""))",
+kb4,1,B,202,15.42,22.38,ACCEPTED,,,,evt-c7b18392-ec87-4180-bbb6-808acf7360d1
+kb4,2,B,202,13.45,19.25,ACCEPTED,,,,evt-121b6b30-f26f-4912-8abc-6ee362d35e69
+kb5,,A,201,5.15,10.72,SUCCESS,201,,,
+kb5,,B,202,25.17,34.79,ACCEPTED,,,,evt-0da33ada-5b4f-4e54-b7d9-37b871f7f928

@@ -1,0 +1,31 @@
+{
+  "count": 2,
+  "items": [
+    {
+      "created_at": "2026-12-06 17:38:08",
+      "ghi_chu": "Đã đẩy sự kiện Canonical vào RabbitMQ thành công.",
+      "hoc_ky": "2026-1",
+      "id": 4,
+      "ma_giao_dich": "evt-74b47768-b5f4-4871-a5d6-8af4a91b7757",
+      "ma_hoc_phan": "INT1434",
+      "ma_sv": "B24DCCC232",
+      "phien_ban": "B",
+      "so_tin_chi": 3,
+      "thoi_gian_phan_hoi_ms": 46.81,
+      "trang_thai_dong_bo": "QUEUED"
+    },
+    {
+      "created_at": "2026-12-06 17:38:07",
+      "ghi_chu": "ConnectionRefusedError / ConnectionError: Không thể kết nối trực tiếp tới http://127.0.0.1:5001/api/v1/create-fee. Chi tiết: HTTPConnectionPool(host='127.0.0.1', port=5001): Max retries exceeded with url: /api/v1/create-fee (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=5001): Failed to establish a new connection: [Errno 111] Connection refused\"))",
+      "hoc_ky": "2026-1",
+      "id": 3,
+      "ma_giao_dich": "txA-8816a37f0d07",
+      "ma_hoc_phan": "INT1434",
+      "ma_sv": "B24DCCC232",
+      "phien_ban": "A",
+      "so_tin_chi": 3,
+      "thoi_gian_phan_hoi_ms": 1.29,
+      "trang_thai_dong_bo": "FAILED"
+    }
+  ]
+}
